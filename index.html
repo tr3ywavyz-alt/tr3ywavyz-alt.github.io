@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aaron — multidisciplinary engineer building rigorous systems, simulations, agents, and interactive worlds." />
+    <title>Aaron / Systems Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root { --ink:#050505; --paper:#f4f0ea; --muted:#a7a39c; --rule:#373737; --lime:#d9ff00; --blue:#1e59c7; --max:1280px; }
+      * { box-sizing:border-box; }
+      html { scroll-behavior:smooth; }
+      body { margin:0; background:var(--ink); color:var(--paper); font-family:'Space Grotesk',sans-serif; }
+      a { color:inherit; text-decoration:none; }
+      .mono { font-family:'DM Mono',monospace; }
+      .shell { width:min(calc(100% - 64px), var(--max)); margin:auto; }
+      header { height:72px; border-bottom:1px solid var(--rule); display:flex; align-items:center; justify-content:space-between; }
+      .brand { font:500 16px 'DM Mono',monospace; letter-spacing:-.04em; }
+      .brand span, .lime { color:var(--lime); }
+      nav { display:flex; gap:44px; align-items:center; font:400 12px 'DM Mono',monospace; }
+      nav a { color:#d7d3cc; border-bottom:1px solid transparent; padding:7px 0; transition:.2s; }
+      nav a:hover, nav a:focus-visible { color:var(--lime); border-color:var(--lime); }
+      .button { display:inline-flex; align-items:center; justify-content:space-between; gap:28px; border:1px solid var(--lime); color:var(--lime); padding:13px 16px; font:500 12px 'DM Mono',monospace; transition:background .2s,color .2s; }
+      .button:hover, .button:focus-visible { background:var(--lime); color:var(--ink); }
+      .button.secondary { color:var(--paper); border-color:var(--paper); }
+      .button.secondary:hover, .button.secondary:focus-visible { background:var(--paper); color:var(--ink); }
+      .hero { min-height:520px; display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; border-bottom:1px solid var(--rule); position:relative; }
+      .hero:before, .hero:after { content:'+'; position:absolute; color:var(--paper); font:18px 'DM Mono'; top:-9px; } .hero:before{left:-8px}.hero:after{right:-8px}
+      h1 { font-size:clamp(48px,6vw,80px); line-height:.98; letter-spacing:-.065em; max-width:650px; margin:0 0 28px; font-weight:600; }
+      .lead { max-width:525px; color:var(--paper); font:16px/1.6 'DM Mono',monospace; margin:0 0 34px; }
+      .actions { display:flex; flex-wrap:wrap; gap:16px; }
+      .proof { margin-top:46px; font:11px 'DM Mono',monospace; color:var(--muted); letter-spacing:.02em; }
+      .proof span { color:var(--lime); padding:0 7px; }
+      .diagram { height:390px; position:relative; background-image:linear-gradient(rgba(30,89,199,.32) 1px,transparent 1px),linear-gradient(90deg,rgba(30,89,199,.32) 1px,transparent 1px); background-size:48px 48px; border:1px solid rgba(30,89,199,.6); overflow:hidden; }
+      .diagram:before { content:''; position:absolute; inset:10% 8%; background:repeating-radial-gradient(ellipse at 50% 48%,transparent 0 18px,rgba(30,89,199,.52) 19px 20px,transparent 21px 33px); opacity:.45; transform:rotate(-12deg) skewY(-7deg); }
+      .route { position:absolute; inset:0; width:100%; height:100%; }
+      .route polyline { fill:none; stroke:var(--lime); stroke-width:2.4; vector-effect:non-scaling-stroke; }
+      .route circle { fill:var(--ink); stroke:var(--lime); stroke-width:2; }
+      .axis { position:absolute; color:var(--blue); font:11px 'DM Mono'; } .axis.x{bottom:8px;right:10px}.axis.y{top:10px;left:10px}
+      .section-head { display:flex; justify-content:space-between; align-items:end; padding:25px 0 17px; border-bottom:1px solid var(--rule); }
+      h2 { font-size:30px; letter-spacing:-.045em; margin:0; font-weight:500; } .select { font:11px 'DM Mono'; color:var(--muted); }
+      .projects { padding-bottom:60px; }
+      .project { display:grid; grid-template-columns:52px 1fr 185px 22px; gap:14px; align-items:start; padding:25px 0; border-bottom:1px solid var(--rule); transition:color .2s; }
+      .project:hover { color:var(--lime); } .project:hover .desc, .project:hover .tags { color:var(--paper); }
+      .index { font:12px 'DM Mono'; color:var(--muted); padding-top:4px; } .project:first-child .index{color:var(--lime)}
+      .project-name { font:18px 'DM Mono'; margin-bottom:12px; } .desc,.tags { color:var(--muted); font:12px/1.55 'DM Mono'; } .tags { padding-top:4px; color:var(--lime); } .arrow { font-size:24px; text-align:right; }
+      .range { border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:33px 0 39px; text-align:center; position:relative; }
+      .range-label { color:var(--blue); font:11px 'DM Mono'; letter-spacing:.08em; margin-bottom:24px; } .range-label:before,.range-label:after{content:'';display:inline-block;width:24%;border-top:1px solid var(--blue);vertical-align:middle;margin:0 22px}
+      .range-list { font-size:25px; line-height:1.75; letter-spacing:-.035em; } .range-list span{color:var(--lime);padding:0 10px;font-family:'DM Mono';font-size:18px}
+      .method { display:grid; grid-template-columns:1fr 1fr; gap:80px; padding:76px 0; border-bottom:1px solid var(--rule); }
+      .method h2 { max-width:370px; font-size:38px; } .method p { margin:5px 0 0; max-width:430px; color:var(--muted); font:13px/1.7 'DM Mono'; }
+      .sequence { display:flex; gap:10px; align-items:center; margin-top:28px; color:var(--blue); font:11px 'DM Mono'; } .sequence i{width:38px;height:38px;border:1px solid var(--blue);display:grid;place-items:center;font-style:normal}.sequence b{font-weight:400;color:var(--muted)}
+      .contact { display:grid; grid-template-columns:1fr 1fr auto; gap:36px; align-items:center; padding:62px 0 58px; border-bottom:1px solid var(--rule); } .contact h2{font-size:39px;max-width:370px}.contact p{color:var(--muted);font:12px/1.7 'DM Mono';max-width:300px}
+      footer { display:flex; justify-content:space-between; padding:19px 0 40px; color:var(--muted); font:11px 'DM Mono'; } footer .lime{color:var(--lime)}
+      @media (max-width:760px){ .shell{width:min(calc(100% - 32px),var(--max));} header{height:64px} nav{gap:13px;font-size:10px} nav a:not(:last-child){display:none}.brand{font-size:13px}.hero{grid-template-columns:1fr;gap:38px;padding:64px 0 48px;min-height:auto}.hero:before,.hero:after{display:none}h1{font-size:50px}.lead{font-size:13px}.diagram{height:280px}.proof{margin-top:32px;font-size:9px}.section-head{padding-top:22px}h2{font-size:25px}.select{font-size:9px}.project{grid-template-columns:28px 1fr 20px;gap:7px}.project .tags{grid-column:2;padding-top:0}.project-name{font-size:14px;line-height:1.45}.desc{font-size:11px}.range{padding:28px 0 32px}.range-label:before,.range-label:after{width:8%;margin:0 8px}.range-list{font-size:20px;line-height:1.8}.range-list span{font-size:15px;padding:0 4px}.method{grid-template-columns:1fr;gap:24px;padding:54px 0}.method h2,.contact h2{font-size:32px}.sequence{flex-wrap:wrap}.contact{grid-template-columns:1fr;gap:12px;padding:50px 0 46px}.contact .button{width:max-content}footer{font-size:9px;gap:15px;flex-wrap:wrap} }
+      :focus-visible { outline:2px solid var(--lime); outline-offset:4px; }
+      @media (prefers-reduced-motion: reduce) { html{scroll-behavior:auto} *,*:before,*:after{transition:none!important} }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header><a class="brand" href="#top">AARON <span>/</span> SYSTEMS LAB</a><nav><a href="#work">WORK</a><a href="#method">METHOD</a><a href="#contact">CONTACT</a><a class="button" href="https://github.com/tr3ywavyz-alt" target="_blank" rel="noreferrer">RECRUIT ME <span>→</span></a></nav></header>
+      <main id="top">
+        <section class="hero"><div><h1>I build the systems behind ambitious ideas.</h1><p class="lead">Software, simulation, agents, and interactive worlds — built with enough depth to survive contact with reality.</p><div class="actions"><a class="button" href="#work">VIEW THE WORK <span>→</span></a><a class="button secondary" href="#contact">START A CONVERSATION <span>→</span></a></div><div class="proof">MULTIDISCIPLINARY ENGINEER <span>/</span> RESEARCHER <span>/</span> BUILDER</div></div><div class="diagram" aria-label="Abstract systems route diagram"><span class="axis y">Z +</span><span class="axis x">X +</span><svg class="route" viewBox="0 0 500 390" preserveAspectRatio="none" aria-hidden="true"><polyline points="72,325 132,252 205,270 190,188 153,167 225,112 270,122 345,78 410,62"/><circle cx="72" cy="325" r="9"/><circle cx="132" cy="252" r="4"/><circle cx="205" cy="270" r="4"/><circle cx="190" cy="188" r="4"/><circle cx="153" cy="167" r="4"/><circle cx="225" cy="112" r="4"/><circle cx="270" cy="122" r="4"/><circle cx="345" cy="78" r="4"/><circle cx="410" cy="62" r="9"/></svg></div></section>
+        <section id="work" class="projects"><div class="section-head"><h2>Selected systems</h2><span class="select">[ SELECT A SYSTEM ]</span></div><a class="project" href="https://github.com/tr3ywavyz-alt/quant" target="_blank" rel="noreferrer"><span class="index">01</span><span><div class="project-name">01 / RESEARCH INFRASTRUCTURE — QUANT</div><div class="desc">Python-driven research infrastructure for quantitative experimentation and data workflows.</div></span><span class="tags">PYTHON / POSTGRESQL /<br/>SYSTEMS / SIMULATION</span><span class="arrow">→</span></a><a class="project" href="#contact"><span class="index">02</span><span><div class="project-name">02 / TOOL-USING AI — ORBIT</div><div class="desc">Agent framework for tool use, planning, and context orchestration.</div></span><span class="tags">PYTHON / TYPESCRIPT /<br/>AI / SYSTEMS</span><span class="arrow">→</span></a><a class="project" href="#contact"><span class="index">03</span><span><div class="project-name">03 / PROCEDURAL WORLDS — FIELD / UE5</div><div class="desc">Procedural content pipelines and interactive worlds built in Unreal Engine 5.</div></span><span class="tags">UNREAL / C++ / BLENDER /<br/>TOOLS / SIMULATION</span><span class="arrow">→</span></a></section>
+        <section class="range"><div class="range-label">[ LANGUAGES, TOOLS &amp; DOMAINS ]</div><div class="range-list">Python <span>/</span> C++ <span>/</span> C# <span>/</span> TypeScript <span>/</span> React <span>/</span> PostgreSQL <span>/</span><br/>Unreal <span>/</span> Blender <span>/</span> Systems <span>/</span> Simulation <span>/</span> AI</div></section>
+        <section id="method" class="method"><div><h2>Build first. Verify second. Ship fifth.</h2><div class="sequence"><i>□</i><b>→</b><i>▦</i><b>→</b><i>◇</i><b>→</b><i>⊙</i><b>→</b><i>●</i></div></div><p>I start by reducing uncertainty with working systems. I design for clarity, test with ruthless honesty, and iterate until the system earns its place.</p></section>
+        <section id="contact" class="contact"><h2>Have a difficult system in mind?</h2><p>I enjoy complex problems, constrained environments, and teams that care about building things that last.</p><a class="button" href="https://github.com/tr3ywavyz-alt" target="_blank" rel="noreferrer">LET'S TALK <span>→</span></a></section>
+      </main>
+      <footer><span>AARON <span class="lime">/</span> SYSTEMS LAB</span><a href="https://github.com/tr3ywavyz-alt" target="_blank" rel="noreferrer">github.com/tr3ywavyz-alt</a><span>BASED IN EARTH <span class="lime">/</span> UTC +</span></footer>
+    </div>
+  </body>
+</html>
